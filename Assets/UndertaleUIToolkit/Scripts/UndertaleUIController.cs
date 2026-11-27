@@ -262,7 +262,7 @@ namespace UndertaleEducationUI
                 _items[i].SetEnabled(contains);
             }
             Show(_inventoryHeart, _inventory.Count > 0);
-            _inventoryHeart.style.top = 62 + _selectedItem * 67;
+            _inventoryHeart.style.top = 71 + _selectedItem * 67;
             _actionUse.EnableInClassList("selected-action", _selectedAction == 0);
             _actionInfo.EnableInClassList("selected-action", _selectedAction == 1);
             _actionDrop.EnableInClassList("selected-action", _selectedAction == 2);
