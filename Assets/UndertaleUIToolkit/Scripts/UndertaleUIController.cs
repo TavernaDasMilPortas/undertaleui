@@ -228,7 +228,7 @@ namespace UndertaleEducationUI
             _tabItem.EnableInClassList("selected-tab", screen == DemoScreen.Inventory);
             _tabStat.EnableInClassList("selected-tab", screen == DemoScreen.Status);
             _tabCell.EnableInClassList("selected-tab", screen == DemoScreen.Cell);
-            _menuHeart.style.top = screen == DemoScreen.Inventory ? 24 : screen == DemoScreen.Status ? 99 : 174;
+            _menuHeart.style.top = screen == DemoScreen.Inventory ? 34 : screen == DemoScreen.Status ? 109 : 184;
             RefreshStats(); RefreshInventory(); RefreshBattle();
             _root.Focus();
         }
@@ -244,7 +244,7 @@ namespace UndertaleEducationUI
             _miniHp.text = "HP " + _hp + "/" + _maxHp;
             _miniGold.text = "G " + _gold;
             _statHp.text = "LV 1      HP " + _hp + "/" + _maxHp;
-            _statAtDf.text = "AT " + _attack + " (0)    DF " + _defense + " (0)";
+            _statAtDf.text = "AT 0 (" + _attack + ")    DF 0 (" + _defense + ")";
             _statWeapon.text = "WEAPON: " + _weapon;
             _statArmor.text = "ARMOR: " + _armor;
             _statGold.text = "GOLD: " + _gold;
