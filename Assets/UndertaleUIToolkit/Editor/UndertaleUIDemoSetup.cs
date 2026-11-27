@@ -94,11 +94,17 @@ namespace UndertaleEducationUI.Editor
                 var importer = AssetImporter.GetAtPath(path) as TextureImporter;
                 if (importer == null) continue;
                 importer.textureType = TextureImporterType.Default;
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.filterMode = FilterMode.Point;
+                settings.mipmapEnabled = false;
+                importer.SetTextureSettings(settings);
                 importer.filterMode = FilterMode.Point;
                 importer.mipmapEnabled = false;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.alphaIsTransparency = true;
                 importer.SaveAndReimport();
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
             }
             AssetDatabase.Refresh();
             Debug.Log("Undertale UI Study: All " + guids.Length + " textures have Point filtering, no mipmaps and no compression.");
