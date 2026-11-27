@@ -40,6 +40,7 @@ namespace UndertaleEducationUI
         private VisualElement _battleHeart, _inventoryHeart, _menuHeart;
         private Label _battleMessage, _battleHp, _miniHp, _miniGold, _statHp, _statAtDf, _statWeapon, _statArmor, _statGold, _infoMessage;
         private Button _tabItem, _tabStat, _tabCell, _actionUse, _actionInfo, _actionDrop;
+        private Button _infoBack, _shortcutBattle, _shortcutInventory, _shortcutStatus;
         private DemoScreen _currentScreen;
         private BattleMode _battleMode;
         private int _selectedCommand, _selectedChoice, _selectedItem, _selectedAction;
@@ -48,6 +49,14 @@ namespace UndertaleEducationUI
         private string _weapon = "Stick", _armor = "Bandage";
         private bool _itemInfoVisible, _helpVisible, _battleOver;
 
+        private static readonly KeyCode[] PolledKeys =
+        {
+            KeyCode.F1, KeyCode.F2, KeyCode.F3, KeyCode.F4,
+            KeyCode.Z, KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Space,
+            KeyCode.X, KeyCode.Escape, KeyCode.Backspace,
+            KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.LeftArrow, KeyCode.RightArrow
+        };
+
         private void OnEnable()
         {
             var document = GetComponent<UIDocument>();
@@ -55,8 +64,11 @@ namespace UndertaleEducationUI
             if (_root == null) { Debug.LogError("UndertaleUI: UIDocument missing UXML."); return; }
             _root.focusable = true;
             FindElements();
+            DisableButtonFocus();
             WireButtons();
-            _root.RegisterCallback<KeyDownEvent>(OnKeyDown, TrickleDown.TrickleDown);
+            _root.RegisterCallback<NavigationMoveEvent>(OnNavigationBlocked, TrickleDown.TrickleDown);
+            _root.RegisterCallback<NavigationSubmitEvent>(OnNavigationBlocked, TrickleDown.TrickleDown);
+            _root.RegisterCallback<NavigationCancelEvent>(OnNavigationBlocked, TrickleDown.TrickleDown);
             ResetDemo();
             SetScreen(initialScreen);
             _helpVisible = showHelpOnStart;
@@ -66,8 +78,27 @@ namespace UndertaleEducationUI
 
         private void OnDisable()
         {
-            if (_root != null) _root.UnregisterCallback<KeyDownEvent>(OnKeyDown, TrickleDown.TrickleDown);
+            if (_root == null) return;
+            _root.UnregisterCallback<NavigationMoveEvent>(OnNavigationBlocked, TrickleDown.TrickleDown);
+            _root.UnregisterCallback<NavigationSubmitEvent>(OnNavigationBlocked, TrickleDown.TrickleDown);
+            _root.UnregisterCallback<NavigationCancelEvent>(OnNavigationBlocked, TrickleDown.TrickleDown);
         }
+
+        private void Update()
+        {
+            if (_root == null) return;
+            for (int i = 0; i < PolledKeys.Length; i++)
+            {
+                if (Input.GetKeyDown(PolledKeys[i]))
+                {
+                    HandleKey(PolledKeys[i]);
+                }
+            }
+        }
+
+        private static void OnNavigationBlocked(NavigationEventBase<NavigationMoveEvent> evt) => evt.StopPropagation();
+        private static void OnNavigationBlocked(NavigationEventBase<NavigationSubmitEvent> evt) => evt.StopPropagation();
+        private static void OnNavigationBlocked(NavigationEventBase<NavigationCancelEvent> evt) => evt.StopPropagation();
 
         private T Find<T>(string name) where T : VisualElement
         {
@@ -106,12 +137,38 @@ namespace UndertaleEducationUI
             _actionUse = Find<Button>("action-use");
             _actionInfo = Find<Button>("action-info");
             _actionDrop = Find<Button>("action-drop");
+            _infoBack = Find<Button>("action-info-back");
+            _shortcutBattle = Find<Button>("shortcut-battle");
+            _shortcutInventory = Find<Button>("shortcut-inventory");
+            _shortcutStatus = Find<Button>("shortcut-status");
             for (int i = 0; i < 4; i++)
             {
                 _commands[i] = Find<Button>("cmd-" + _commandIds[i]);
                 _choices[i] = Find<Button>("choice-" + i);
             }
             for (int i = 0; i < 8; i++) _items[i] = Find<Button>("inv-" + i);
+        }
+
+        private void DisableButtonFocus()
+        {
+            SetFocusableFalse(_tabItem);
+            SetFocusableFalse(_tabStat);
+            SetFocusableFalse(_tabCell);
+            SetFocusableFalse(_actionUse);
+            SetFocusableFalse(_actionInfo);
+            SetFocusableFalse(_actionDrop);
+            SetFocusableFalse(_infoBack);
+            SetFocusableFalse(_shortcutBattle);
+            SetFocusableFalse(_shortcutInventory);
+            SetFocusableFalse(_shortcutStatus);
+            for (int i = 0; i < _commands.Length; i++) SetFocusableFalse(_commands[i]);
+            for (int i = 0; i < _choices.Length; i++) SetFocusableFalse(_choices[i]);
+            for (int i = 0; i < _items.Length; i++) SetFocusableFalse(_items[i]);
+        }
+
+        private static void SetFocusableFalse(Button button)
+        {
+            if (button != null) button.focusable = false;
         }
 
         private void WireButtons()
@@ -137,10 +194,10 @@ namespace UndertaleEducationUI
             _actionUse.clicked += () => ExecuteInventoryAction(0);
             _actionInfo.clicked += () => ExecuteInventoryAction(1);
             _actionDrop.clicked += () => ExecuteInventoryAction(2);
-            Find<Button>("action-info-back").clicked += CloseInfo;
-            Find<Button>("shortcut-battle").clicked += () => SetScreen(DemoScreen.Battle);
-            Find<Button>("shortcut-inventory").clicked += () => SetScreen(DemoScreen.Inventory);
-            Find<Button>("shortcut-status").clicked += () => SetScreen(DemoScreen.Status);
+            _infoBack.clicked += CloseInfo;
+            _shortcutBattle.clicked += () => SetScreen(DemoScreen.Battle);
+            _shortcutInventory.clicked += () => SetScreen(DemoScreen.Inventory);
+            _shortcutStatus.clicked += () => SetScreen(DemoScreen.Status);
         }
 
         private void ResetDemo()
@@ -158,7 +215,7 @@ namespace UndertaleEducationUI
             RefreshStats(); RefreshInventory(); RefreshBattle();
         }
 
-        private void SetScreen(DemoScreen screen)
+        public void SetScreen(DemoScreen screen)
         {
             _currentScreen = screen;
             Show(_battleScreen, screen == DemoScreen.Battle);
@@ -383,13 +440,12 @@ namespace UndertaleEducationUI
 
         private void ApplyHelpVisibility() => Show(_help, _helpVisible);
 
-        private void OnKeyDown(KeyDownEvent evt)
+        public void HandleKey(KeyCode k)
         {
-            KeyCode k = evt.keyCode;
-            if (k == KeyCode.F1) { _helpVisible = !_helpVisible; ApplyHelpVisibility(); evt.StopPropagation(); return; }
-            if (k == KeyCode.F2) { SetScreen(DemoScreen.Battle); evt.StopPropagation(); return; }
-            if (k == KeyCode.F3) { SetScreen(DemoScreen.Inventory); evt.StopPropagation(); return; }
-            if (k == KeyCode.F4) { SetScreen(DemoScreen.Status); evt.StopPropagation(); return; }
+            if (k == KeyCode.F1) { _helpVisible = !_helpVisible; ApplyHelpVisibility(); return; }
+            if (k == KeyCode.F2) { SetScreen(DemoScreen.Battle); return; }
+            if (k == KeyCode.F3) { SetScreen(DemoScreen.Inventory); return; }
+            if (k == KeyCode.F4) { SetScreen(DemoScreen.Status); return; }
             bool confirm = k == KeyCode.Z || k == KeyCode.Return || k == KeyCode.KeypadEnter || k == KeyCode.Space;
             bool cancel = k == KeyCode.X || k == KeyCode.Escape || k == KeyCode.Backspace;
             bool vertical = k == KeyCode.UpArrow || k == KeyCode.DownArrow;
@@ -422,7 +478,6 @@ namespace UndertaleEducationUI
                 if (cancel) SetScreen(DemoScreen.Inventory);
                 else if (horizontal || vertical) SetScreen(_currentScreen == DemoScreen.Status ? DemoScreen.Inventory : DemoScreen.Status);
             }
-            if (confirm || cancel || vertical || horizontal) evt.StopPropagation();
         }
     }
 }
