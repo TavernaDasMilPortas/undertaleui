@@ -1,0 +1,56 @@
+/* 1920x1080 reference. Each native 640x480 pixel maps to 2.25 screen pixels.
+   letterbox left/right = 240px. Generated pixel art is original teaching material. */
+.app-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(25, 25, 25); }
+.game-viewport { position: absolute; left: 240px; top: 0; width: 1440px; height: 1080px; overflow: hidden; background-color: rgb(0, 0, 0); }
+.scene { position: absolute; left: 0; top: 0; width: 1440px; height: 1080px; }
+.scene-battle { background-color: rgb(0, 0, 0); }
+.pixel-text { color: rgb(255,255,255); font-size: 36px; -unity-font-style: bold; -unity-text-align: middle-left; white-space: normal; }
+.panel { position: absolute; background-color: rgb(0,0,0); border-left-width: 9px; border-top-width: 9px; border-right-width: 9px; border-bottom-width: 9px; border-left-color: rgb(255,255,255); border-top-color: rgb(255,255,255); border-right-color: rgb(255,255,255); border-bottom-color: rgb(255,255,255); }
+.monster-sprite { position: absolute; left: 634px; top: 214px; width: 171px; height: 234px; background-image: resource("UndertaleUI/battle/training_dummy_study"); -unity-background-scale-mode: stretch-to-fill; }
+.battle-dialog { left: 72px; top: 562px; width: 1296px; height: 317px; }
+.battle-message { position: absolute; left: 36px; top: 22px; width: 1190px; height: 230px; -unity-text-align: upper-left; }
+.battle-choice-area { position: absolute; left: 32px; top: 24px; right: 32px; bottom: 14px; flex-direction: column; }
+.choice-button { width: 100%; height: 56px; background-color: transparent; border-width: 0; -unity-text-align: middle-left; padding-left: 14px; margin-bottom: 2px; font-size: 32px; }
+.choice-button.selected-choice { color: #fff26b; }
+.battle-name, .battle-lv, .battle-hp-label, .battle-hp-values { position: absolute; top: 896px; height: 42px; font-size: 33px; }
+.battle-name { left: 74px; width: 280px; }
+.battle-lv { left: 360px; width: 190px; }
+.battle-hp-label { left: 701px; width: 80px; }
+.hp-meter { position: absolute; top: 900px; left: 808px; width: 99px; height: 36px; background-color: #c52d2d; }
+.hp-fill { height: 100%; width: 80%; background-color: #ffeb23; }
+.battle-hp-values { left: 944px; width: 300px; }
+.battle-command { position: absolute; top: 972px; width: 270px; height: 95px; padding: 0; margin: 0; border-width: 0; background-color: transparent; -unity-background-scale-mode: stretch-to-fill; }
+.fight-image { left: 72px; background-image: resource("UndertaleUI/buttons/fight_selected"); }
+.act-image { left: 416px; background-image: resource("UndertaleUI/buttons/act_idle"); }
+.item-image { left: 760px; background-image: resource("UndertaleUI/buttons/item_idle"); }
+.mercy-image { left: 1104px; background-image: resource("UndertaleUI/buttons/mercy_idle"); }
+.world-background { position: absolute; left: 0; top: 0; width: 1440px; height: 1080px; background-image: resource("UndertaleUI/overworld/room_background_study"); -unity-background-scale-mode: stretch-to-fill; }
+.world-player { position: absolute; left: 707px; top: 371px; width: 54px; height: 72px; background-image: resource("UndertaleUI/overworld/student_study"); -unity-background-scale-mode: stretch-to-fill; }
+.left-menu-panel { left: 52px; top: 385px; width: 302px; height: 313px; padding: 14px; }
+.tab-button { background-color: transparent; border-width: 0; color: white; font-size: 37px; height: 75px; -unity-text-align: middle-center; margin: 0; padding: 0; }
+.tab-button.selected-tab { color: #ffe75d; }
+.left-stats-panel { left: 52px; top: 713px; width: 302px; height: 291px; padding-left: 17px; padding-top: 10px; }
+.mini-line { width: 260px; height: 55px; font-size: 29px; }
+.right-content-panel { left: 392px; top: 140px; width: 999px; height: 858px; }
+.inside-panel { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(0,0,0); }
+.inventory-rows { position: absolute; top: 55px; left: 42px; right: 42px; height: 620px; }
+.inventory-button { width: 100%; height: 67px; font-size: 33px; margin: 0; padding: 0; padding-left: 10px; border-width: 0; background-color: transparent; -unity-text-align: middle-left; }
+.inventory-button.selected-item { color: #ffe75d; }
+.inventory-actions { position: absolute; left: 38px; bottom: 26px; right: 35px; height: 82px; flex-direction: row; justify-content: space-between; }
+.action-button { background-color: transparent; border-width: 0; font-size: 32px; -unity-text-align: middle-center; min-width: 200px; }
+.action-button.selected-action { color: #ffe75d; }
+.status-view, .cell-view, .item-info-view { padding: 47px 45px; }
+.stat-name { position: absolute; top: 45px; left: 58px; font-size: 40px; }
+.stat-line { position: absolute; left: 58px; height: 55px; width: 900px; font-size: 32px; }
+.stat-line-1 { top: 183px; } .stat-line-2 { top: 308px; } .stat-line-3 { top: 431px; } .stat-line-4 { top: 511px; } .stat-line-5 { top: 650px; } .stat-line-6 { top: 715px; }
+.item-info-view .pixel-text { margin-top: 45px; }
+.demo-help { position: absolute; top: 100px; left: 4px; width: 232px; background-color: rgba(0,0,0,0.92); padding: 12px; border-left-width: 3px; border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-color: #ffffff; border-top-color: #ffffff; border-right-color: #ffffff; border-bottom-color: #ffffff; }
+.help-heading, .help-button, .help-details { color: white; font-size: 19px; -unity-font-style: bold; }
+.help-button { background-color: #252525; border-width: 0; padding: 9px; margin-top: 10px; }
+.help-details { margin-top: 18px; white-space: normal; }
+
+/* SOUL sprites mark the active option without embedding icon font glyphs. */
+.battle-heart, .inventory-heart, .menu-heart { position: absolute; width: 35px; height: 35px; background-image: resource("UndertaleUI/battle/heart_red"); -unity-background-scale-mode: stretch-to-fill; }
+.battle-heart { left: 5px; top: 12px; }
+.inventory-heart { left: 6px; top: 62px; }
+.menu-heart { left: 13px; top: 24px; }

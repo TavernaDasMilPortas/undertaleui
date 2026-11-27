@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project:/Assets/UndertaleUIToolkit/UI/UndertaleScreens.uss" />
+    <ui:VisualElement name="app-root" class="app-root">
+        <ui:VisualElement name="game-viewport" class="game-viewport">
+            <!-- SCREEN 1: battle -->
+            <ui:VisualElement name="battle-screen" class="scene scene-battle">
+                <ui:VisualElement name="monster-sprite" class="monster-sprite" />
+                <ui:VisualElement name="battle-dialog" class="panel battle-dialog">
+                    <ui:Label name="battle-message" class="pixel-text battle-message" text="* A training dummy blocks your path." />
+                    <ui:VisualElement name="battle-choice-area" class="battle-choice-area" style="display: none;">
+                        <ui:VisualElement name="battle-heart" class="battle-heart" />
+                        <ui:Button name="choice-0" class="choice-button pixel-text" text="" />
+                        <ui:Button name="choice-1" class="choice-button pixel-text" text="" />
+                        <ui:Button name="choice-2" class="choice-button pixel-text" text="" />
+                        <ui:Button name="choice-3" class="choice-button pixel-text" text="" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="battle-name" class="pixel-text battle-name" text="FRISK" />
+                <ui:Label name="battle-lv" class="pixel-text battle-lv" text="LV 1" />
+                <ui:Label name="battle-hp-label" class="pixel-text battle-hp-label" text="HP" />
+                <ui:VisualElement name="hp-meter" class="hp-meter"><ui:VisualElement name="hp-fill" class="hp-fill" /></ui:VisualElement>
+                <ui:Label name="battle-hp-values" class="pixel-text battle-hp-values" text="16 / 20" />
+                <ui:Button name="cmd-fight" class="battle-command fight-image" text="" />
+                <ui:Button name="cmd-act" class="battle-command act-image" text="" />
+                <ui:Button name="cmd-item" class="battle-command item-image" text="" />
+                <ui:Button name="cmd-mercy" class="battle-command mercy-image" text="" />
+            </ui:VisualElement>
+            <!-- SCREEN 2 & 3: inventory and status on the same overworld scene -->
+            <ui:VisualElement name="overworld-screen" class="scene scene-overworld" style="display: none;">
+                <ui:VisualElement name="world-background" class="world-background" />
+                <ui:VisualElement name="world-player" class="world-player" />
+                <ui:VisualElement name="left-menu-panel" class="panel left-menu-panel">
+                    <ui:VisualElement name="menu-heart" class="menu-heart" />
+                    <ui:Button name="tab-item" class="tab-button pixel-text" text="ITEM" />
+                    <ui:Button name="tab-stat" class="tab-button pixel-text" text="STAT" />
+                    <ui:Button name="tab-cell" class="tab-button pixel-text" text="CELL" />
+                </ui:VisualElement>
+                <ui:VisualElement name="left-stats-panel" class="panel left-stats-panel">
+                    <ui:Label name="mini-name" class="pixel-text mini-line" text="FRISK" />
+                    <ui:Label name="mini-lv" class="pixel-text mini-line" text="LV 1" />
+                    <ui:Label name="mini-hp" class="pixel-text mini-line" text="HP 16/20" />
+                    <ui:Label name="mini-gold" class="pixel-text mini-line" text="G 7" />
+                </ui:VisualElement>
+                <ui:VisualElement name="right-content-panel" class="panel right-content-panel">
+                    <ui:VisualElement name="inventory-view" class="inside-panel inventory-view">
+                        <ui:VisualElement name="inventory-heart" class="inventory-heart" />
+                        <ui:VisualElement name="inventory-rows" class="inventory-rows">
+                            <ui:Button name="inv-0" class="inventory-button pixel-text" text="" />
+                            <ui:Button name="inv-1" class="inventory-button pixel-text" text="" />
+                            <ui:Button name="inv-2" class="inventory-button pixel-text" text="" />
+                            <ui:Button name="inv-3" class="inventory-button pixel-text" text="" />
+                            <ui:Button name="inv-4" class="inventory-button pixel-text" text="" />
+                            <ui:Button name="inv-5" class="inventory-button pixel-text" text="" />
+                            <ui:Button name="inv-6" class="inventory-button pixel-text" text="" />
+                            <ui:Button name="inv-7" class="inventory-button pixel-text" text="" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="inventory-actions" class="inventory-actions">
+                            <ui:Button name="action-use" class="action-button pixel-text" text="USE" />
+                            <ui:Button name="action-info" class="action-button pixel-text" text="INFO" />
+                            <ui:Button name="action-drop" class="action-button pixel-text" text="DROP" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="status-view" class="inside-panel status-view" style="display: none;">
+                        <ui:Label name="stat-name" class="pixel-text stat-name" text="&quot;FRISK&quot;" />
+                        <ui:Label name="stat-hp-lv" class="pixel-text stat-line stat-line-1" text="LV 1     HP 16/20" />
+                        <ui:Label name="stat-at-df" class="pixel-text stat-line stat-line-2" text="AT 0 (0)    DF 0 (0)" />
+                        <ui:Label name="stat-weapon" class="pixel-text stat-line stat-line-3" text="WEAPON: Stick" />
+                        <ui:Label name="stat-armor" class="pixel-text stat-line stat-line-4" text="ARMOR: Bandage" />
+                        <ui:Label name="stat-exp" class="pixel-text stat-line stat-line-5" text="EXP: 0     NEXT: 10" />
+                        <ui:Label name="stat-gold" class="pixel-text stat-line stat-line-6" text="GOLD: 7" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="cell-view" class="inside-panel cell-view" style="display: none;">
+                        <ui:Label class="pixel-text" text="* No one is calling." />
+                        <ui:Label class="pixel-text" text="* Press X to return." />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="item-info-view" class="inside-panel item-info-view" style="display: none;">
+                        <ui:Label name="item-info-message" class="pixel-text" text="* An item." />
+                        <ui:Button name="action-info-back" class="action-button pixel-text" text="BACK" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <!-- Invisible by default, only helps during demonstration. F1 toggles it. -->
+        <ui:VisualElement name="demo-help" class="demo-help" style="display: none;">
+            <ui:Label class="help-heading" text="DEMO / FACULDADE" />
+            <ui:Button name="shortcut-battle" class="help-button" text="F2  COMBATE" />
+            <ui:Button name="shortcut-inventory" class="help-button" text="F3  INVENTARIO" />
+            <ui:Button name="shortcut-status" class="help-button" text="F4  STATUS" />
+            <ui:Label class="help-details" text="Setas: selecionar&#10;Z / ENTER: confirmar&#10;X / ESC: voltar&#10;F1: ocultar ajuda&#10;Mouse: clicar" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,92 @@
+{
+  "project": "Undertale UI Toolkit replica for educational prototype",
+  "reference_canvas": [
+    640,
+    480
+  ],
+  "delivery_canvas": [
+    1920,
+    1080
+  ],
+  "active_area": [
+    240,
+    0,
+    1440,
+    1080
+  ],
+  "scale": 2.25,
+  "mapping": "x1080 = 240 + x640 * 2.25; y1080 = y640 * 2.25; w1080 = w640 * 2.25; h1080 = h640 * 2.25",
+  "note": "Indicative implementation coordinates from layout study, not pixel-perfect original game measurements. Calibrate against 640x480 captures.",
+  "battle": {
+    "dialog": [
+      32,
+      250,
+      576,
+      141
+    ],
+    "enemy": [
+      282,
+      95,
+      76,
+      104
+    ],
+    "status": [
+      32,
+      398,
+      576,
+      22
+    ],
+    "buttons": {
+      "fight": [
+        32,
+        432,
+        120,
+        42
+      ],
+      "act": [
+        185,
+        432,
+        120,
+        42
+      ],
+      "item": [
+        338,
+        432,
+        120,
+        42
+      ],
+      "mercy": [
+        491,
+        432,
+        120,
+        42
+      ]
+    }
+  },
+  "overworld": {
+    "left_menu": [
+      23,
+      171,
+      134,
+      139
+    ],
+    "left_stats": [
+      23,
+      317,
+      134,
+      129
+    ],
+    "right_panel": [
+      174,
+      62,
+      444,
+      381
+    ],
+    "player_sprite": [
+      314,
+      165,
+      24,
+      32
+    ]
+  }
+}
